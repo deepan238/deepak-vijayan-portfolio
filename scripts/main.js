@@ -6,10 +6,10 @@
   var CONFIG = {
     // Your email address. The contact form opens the visitor's email app
     // addressed to this address (mailto). No server is involved.
-    email: '',                       // e.g. 'you@example.com'
+    email: 'deepan238@gmail.com', // e.g. 'you@example.com'
     // OPTIONAL: to use a form service instead (Formspree, Netlify Forms, etc.)
     // paste its endpoint URL here. Leave '' to keep the mailto behaviour.
-    formEndpoint: ''
+    formEndpoint: 'https://formspree.io/f/mzegvwrj'
   };
   /* ---------------------------------------------------------------- */
 
@@ -37,8 +37,14 @@
   if (top) {
     window.addEventListener('scroll', function () {
       top.classList.toggle('is-visible', window.scrollY > 600);
-    }, { passive: true });
-    top.addEventListener('click', function () { window.scrollTo({ top: 0 }); });
+    }, {
+      passive: true
+    });
+    top.addEventListener('click', function () {
+      window.scrollTo({
+        top: 0
+      });
+    });
   }
 
   // 3. Contact form
@@ -46,10 +52,18 @@
   if (!form) return;
   var status = form.querySelector('.form-status');
   var rules = {
-    name: function (v) { return v.trim().length >= 2 || 'Enter your name.'; },
-    email: function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) || 'Enter a valid email address.'; },
-    subject: function (v) { return v.trim().length >= 3 || 'Enter a subject.'; },
-    message: function (v) { return v.trim().length >= 10 || 'Write a message of at least 10 characters.'; }
+    name: function (v) {
+      return v.trim().length >= 2 || 'Enter your name.';
+    },
+    email: function (v) {
+      return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) || 'Enter a valid email address.';
+    },
+    subject: function (v) {
+      return v.trim().length >= 3 || 'Enter a subject.';
+    },
+    message: function (v) {
+      return v.trim().length >= 10 || 'Write a message of at least 10 characters.';
+    }
   };
 
   function check(field) {
@@ -61,8 +75,12 @@
     return res === true;
   }
   form.querySelectorAll('input,textarea').forEach(function (f) {
-    f.addEventListener('blur', function () { check(f); });
-    f.addEventListener('input', function () { if (f.closest('.has-error')) check(f); });
+    f.addEventListener('blur', function () {
+      check(f);
+    });
+    f.addEventListener('input', function () {
+      if (f.closest('.has-error')) check(f);
+    });
   });
 
   form.addEventListener('submit', function (e) {
@@ -71,16 +89,62 @@
     var ok = fields.map(check).every(Boolean);
     if (!ok) {
       status.textContent = 'Fix the highlighted fields and try again.';
-      fields.filter(function (f) { return f.getAttribute('aria-invalid') === 'true'; })[0].focus();
+      fields.filter(function (f) {
+        return f.getAttribute('aria-invalid') === 'true';
+      })[0].focus();
       return;
     }
-    var data = {}; fields.forEach(function (f) { data[f.name] = f.value.trim(); });
+    var data = {};
+    fields.forEach(function (f) {
+      data[f.name] = f.value.trim();
+    });
 
     if (CONFIG.formEndpoint) {
-      status.textContent = 'Sending...';
-      fetch(CONFIG.formEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(data) })
-        .then(function (r) { if (!r.ok) throw new Error(); status.textContent = 'Message sent.'; form.reset(); })
-        .catch(function () { status.textContent = 'The message could not be sent. Try again or email directly.'; });
+
+      var submitButton = form.querySelector('button[type="submit"]');
+
+      submitButton.disabled = true;
+      status.textContent = 'Sending your message...';
+
+      fetch(CONFIG.formEndpoint, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          body: JSON.stringify(data)
+        })
+        .then(function (response) {
+          if (!response.ok) {
+            throw new Error('Submission failed');
+          }
+          return response.json();
+        })
+        .then(function (result) {
+          if (result.ok === false || result.error) {
+            throw new Error('Formspree rejected the submission');
+          }
+
+          status.textContent = 'Thank you! Your message has been sent successfully.';
+          form.reset();
+
+          form.querySelectorAll('.form-row').forEach(function (row) {
+            row.classList.remove('has-error');
+            row.querySelector('.field-error').textContent = '';
+          });
+
+          form.querySelectorAll('[aria-invalid]').forEach(function (field) {
+            field.removeAttribute('aria-invalid');
+          });
+        })
+        .catch(function () {
+          status.textContent =
+            'Sorry, your message could not be sent. Please try again or contact me directly.';
+        })
+        .finally(function () {
+          submitButton.disabled = false;
+        });
+
       return;
     }
     if (!CONFIG.email) {

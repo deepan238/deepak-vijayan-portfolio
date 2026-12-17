@@ -6,14 +6,24 @@
   var items = document.querySelectorAll('.reveal');
 
   if (reduce || !('IntersectionObserver' in window)) {
-    items.forEach(function (el) { el.classList.add('is-visible'); });
+    items.forEach(function (el) {
+      el.classList.add('is-visible');
+    });
   } else {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
-        if (en.isIntersecting) { en.target.classList.add('is-visible'); io.unobserve(en.target); }
+        if (en.isIntersecting) {
+          en.target.classList.add('is-visible');
+          io.unobserve(en.target);
+        }
       });
-    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-    items.forEach(function (el) { io.observe(el); });
+    }, {
+      threshold: 0.12,
+      rootMargin: '0px 0px -40px 0px'
+    });
+    items.forEach(function (el) {
+      io.observe(el);
+    });
   }
 
   // Page transition: short fade-out before following internal page links
@@ -26,9 +36,13 @@
       if (href.split('#')[0] === '') return;
       e.preventDefault();
       document.body.classList.add('leaving');
-      setTimeout(function () { window.location.href = a.href; }, 180);
+      setTimeout(function () {
+        window.location.href = a.href;
+      }, 180);
     });
     // restore when returning with the browser back button
-    window.addEventListener('pageshow', function () { document.body.classList.remove('leaving'); });
+    window.addEventListener('pageshow', function () {
+      document.body.classList.remove('leaving');
+    });
   }
 })();
