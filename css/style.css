@@ -491,5 +491,10 @@ textarea {
     outline: 2px solid currentColor;
     outline-offset: 5px;
     border-radius: 2px;
+     /* Illustrations page alignment correction */
+
+.illustrations-hero {
+  padding-inline: var(--pad);
+}
   }
 }
