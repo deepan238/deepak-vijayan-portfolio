@@ -1,6 +1,95 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+
+  <!-- Homepage -->
   <url>
     <loc>https://deepan238.github.io/deepak-vijayan-portfolio/</loc>
   </url>
+
+  <!-- Main Project Pages -->
+  <url>
+    <loc>https://deepan238.github.io/deepak-vijayan-portfolio/projects/brand-guidelines.html</loc>
+  </url>
+  <url>
+    <loc>https://deepan238.github.io/deepak-vijayan-portfolio/projects/cyber-tales-posters.html</loc>
+  </url>
+  <url>
+    <loc>https://deepan238.github.io/deepak-vijayan-portfolio/projects/cyber-tales-videos.html</loc>
+  </url>
+  <url>
+    <loc>https://deepan238.github.io/deepak-vijayan-portfolio/projects/executive-presentations.html</loc>
+  </url>
+  <url>
+    <loc>https://deepan238.github.io/deepak-vijayan-portfolio/projects/proposal-design.html</loc>
+  </url>
+  <url>
+    <loc>https://deepan238.github.io/deepak-vijayan-portfolio/projects/ui-modernization.html</loc>
+  </url>
+
+  <!-- Proposal Design Galleries -->
+  <url>
+    <loc>https://deepan238.github.io/deepak-vijayan-portfolio/projects/galleries/proposal-project-1.html</loc>
+  </url>
+  <url>
+    <loc>https://deepan238.github.io/deepak-vijayan-portfolio/projects/galleries/proposal-project-2.html</loc>
+  </url>
+  <url>
+    <loc>https://deepan238.github.io/deepak-vijayan-portfolio/projects/galleries/proposal-project-3.html</loc>
+  </url>
+
+  <!-- Cyber Tales Posters Galleries -->
+  <url>
+    <loc>https://deepan238.github.io/deepak-vijayan-portfolio/projects/galleries/Posters-project-1.html</loc>
+  </url>
+  <url>
+    <loc>https://deepan238.github.io/deepak-vijayan-portfolio/projects/galleries/Posters-project-2.html</loc>
+  </url>
+  <url>
+    <loc>https://deepan238.github.io/deepak-vijayan-portfolio/projects/galleries/Posters-project-3.html</loc>
+  </url>
+
+  <!-- Cyber Tales Videos Galleries -->
+  <url>
+    <loc>https://deepan238.github.io/deepak-vijayan-portfolio/projects/galleries/Videos-project-1.html</loc>
+  </url>
+  <url>
+    <loc>https://deepan238.github.io/deepak-vijayan-portfolio/projects/galleries/Videos-project-2.html</loc>
+  </url>
+  <url>
+    <loc>https://deepan238.github.io/deepak-vijayan-portfolio/projects/galleries/Videos-project-3.html</loc>
+  </url>
+
+  <!-- UI/UX Galleries -->
+  <url>
+    <loc>https://deepan238.github.io/deepak-vijayan-portfolio/projects/galleries/UIUX-project-1.html</loc>
+  </url>
+  <url>
+    <loc>https://deepan238.github.io/deepak-vijayan-portfolio/projects/galleries/UIUX-project-2.html</loc>
+  </url>
+  <url>
+    <loc>https://deepan238.github.io/deepak-vijayan-portfolio/projects/galleries/UIUX-project-3.html</loc>
+  </url>
+
+  <!-- Executive Presentations Galleries -->
+  <url>
+    <loc>https://deepan238.github.io/deepak-vijayan-portfolio/projects/galleries/Executive_Presentations-1.html</loc>
+  </url>
+  <url>
+    <loc>https://deepan238.github.io/deepak-vijayan-portfolio/projects/galleries/Executive_Presentations-2.html</loc>
+  </url>
+  <url>
+    <loc>https://deepan238.github.io/deepak-vijayan-portfolio/projects/galleries/Executive_Presentations-3.html</loc>
+  </url>
+
+  <!-- Brand Guidelines Galleries -->
+  <url>
+    <loc>https://deepan238.github.io/deepak-vijayan-portfolio/projects/galleries/Brand_Guidelines-1.html</loc>
+  </url>
+  <url>
+    <loc>https://deepan238.github.io/deepak-vijayan-portfolio/projects/galleries/Brand_Guidelines-2.html</loc>
+  </url>
+  <url>
+    <loc>https://deepan238.github.io/deepak-vijayan-portfolio/projects/galleries/Brand_Guidelines-3.html</loc>
+  </url>
+
 </urlset>
